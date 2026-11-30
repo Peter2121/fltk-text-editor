@@ -1,0 +1,6 @@
+source gtk3
+nowarnings
+key palette.active.Menu = #f0f0f0ff
+key palette.active.MenuText = #ffffffff
+key palette.active.WindowText = #ffffffff
+key palette.active.MenuBarText = #ffffffff

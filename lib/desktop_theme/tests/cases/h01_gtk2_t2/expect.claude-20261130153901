@@ -1,0 +1,35 @@
+source gtk2
+theme T2
+read /.gtkrc-2.0
+read /.gtkrc-2.0.mine
+read /.themes/T2/gtk-2.0/gtkrc
+read /.themes/T2/gtk-2.0/extra.rc
+nowarnings
+key gtk2.@bg_color = #282828ff
+key gtk2.@fg_color = #e8e8e8ff
+key gtk2.style[button].fg[PRELIGHT] = #ff8800ff
+key gtk2.style[button].color[accent] = #ff8800ff
+key gtk2.style[default].GtkWidget::link-color = #5599ffff
+key palette.active.Window = #282828ff
+key palette.active.WindowText = #e8e8e8ff
+key palette.active.Base = #141414ff
+key palette.active.Text = #e5e5e5ff
+key palette.active.Highlight = #2255aaff
+key palette.active.HighlightedText = #ffffffff
+key palette.inactive.Highlight = #26477dff
+key palette.active.Button = #343434ff
+key palette.active.ButtonText = #e8e8e8ff
+key palette.active.Light = #444444ff
+key palette.active.Dark = #242424ff
+key palette.active.Mid = #343434ff
+key palette.active.Menu = #282828ff
+key palette.active.MenuHighlight = #2255aaff
+key palette.active.MenuHighlightedText = #ffffffff
+key palette.active.MenuBar = #ff0000ff
+key palette.active.ToolTipBase = #242424ff
+key palette.active.ToolTipText = #bbbbbbff
+key palette.active.ScrollbarTrough = #101010ff
+key palette.active.ScrollbarSlider = #505050ff
+key palette.active.Link = #5599ffff
+key palette.disabled.WindowText = #888888ff
+key palette.disabled.Text = #757575ff

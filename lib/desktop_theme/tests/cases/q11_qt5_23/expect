@@ -1,0 +1,5 @@
+source qt5ct
+key qt5.raw.active[22] = #123456ff
+key qt5.raw.active[21] = #ff8800ff
+unset qt5.active.Accent
+key palette.active.Accent = #0055aaff

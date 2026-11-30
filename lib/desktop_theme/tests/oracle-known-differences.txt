@@ -1,0 +1,16 @@
+# Accepted differences between the library and the real toolkits (tests/oracle.sh,
+# THEMING_PLAN.md §16 V7, P6). One per line, tab-separated:
+#
+#   THEME-ERE <TAB> KEY-ERE <TAB> reason
+#
+# THEME-ERE is matched against the theme name in the oracle's header line
+# (GTK_THEME=… or theme=…), KEY-ERE against the lookup key. Both are POSIX EREs.
+
+# An image (url()) painted over a gradient: GTK paints the slider's image on top
+# of the gradient and the center pixel shows the image; the library takes the
+# gradient midpoint, the better single color for the whole slider (D13).
+^E17gtk$	^gtk3\.widget\[.* > slider(:[a-z]+)*\]\.background-color$	image over gradient: GTK's center pixel is the image, the library uses the gradient midpoint (D13)
+
+# The QtCurve GTK2 engine sets every color at runtime from the KDE configuration;
+# its gtkrc has no colors. A file reader can't reproduce that (D10).
+^QtCurve$	^gtk2\.	QtCurve's GTK2 engine computes its colors at runtime from KDE settings

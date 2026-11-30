@@ -1,0 +1,3 @@
+source gtk3
+theme T3:dark
+key palette.active.Window = #000000ff

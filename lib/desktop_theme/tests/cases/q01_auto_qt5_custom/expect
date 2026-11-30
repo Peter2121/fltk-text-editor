@@ -1,0 +1,15 @@
+source qt5ct
+mode qt5
+theme s21
+hint gtk+
+read /.config/qt5ct/qt5ct.conf
+read /.config/qt5ct/colors/s21.conf
+key palette.active.Window = #2a2a2aff
+key palette.active.WindowText = #eeeeeeff
+key palette.inactive.Highlight = #004488ff
+key palette.disabled.Text = #777777ff
+key qt5.active.PlaceholderText = #dddddd80
+unset qt5.active.Accent
+key palette.active.Accent = #0055aaff
+key palette.active.Menu = #2a2a2aff
+nowarnings

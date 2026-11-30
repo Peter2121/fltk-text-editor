@@ -1,0 +1,2 @@
+source qt5ct
+read /.config/qt5ct/colors/s21.conf

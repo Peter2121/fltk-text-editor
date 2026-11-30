@@ -1,0 +1,163 @@
+// SPDX-License-Identifier: MIT
+// Internal declarations shared by the core library's source files.
+
+#ifndef DESKTOP_THEME_INTERNAL_H
+#define DESKTOP_THEME_INTERNAL_H
+
+#include "desktop_theme/theme.h"
+
+#include <map>
+#include <optional>
+#include <set>
+#include <string>
+#include <string_view>
+#include <vector>
+
+namespace desktop_theme {
+namespace detail {
+
+// ---------------------------------------------------------------------------
+// Environment, paths, files, diagnostics
+
+class Context {
+public:
+    explicit Context(const Options& o);
+
+    // Environment variable; empty values count as unset.
+    std::optional<std::string> env(const char* name) const;
+
+    std::string home() const;
+    std::string config_home() const;               // $XDG_CONFIG_HOME or ~/.config
+    std::string data_home() const;                 // $XDG_DATA_HOME or ~/.local/share
+    std::vector<std::string> data_dirs() const;    // $XDG_DATA_DIRS
+    std::vector<std::string> config_dirs() const;  // $XDG_CONFIG_DIRS
+
+    // Reads a whole file; records it in files_read. false if missing/unreadable.
+    bool read_file(const std::string& path, std::string& out);
+
+    void warn(std::string msg) { warnings.push_back(std::move(msg)); }
+    void note(std::string msg) { notes.push_back(std::move(msg)); }
+
+    const Options& options;
+    std::vector<std::string> files_read, warnings, notes;
+};
+
+bool file_exists(const std::string& path);
+bool dir_exists(const std::string& path);
+std::string path_join(const std::string& a, const std::string& b);
+std::string dir_name(const std::string& path);
+std::vector<std::string> split(std::string_view s, char sep);  // keeps empty parts
+std::string trim(std::string_view s);
+std::string lower(std::string_view s);
+bool iequals(std::string_view a, std::string_view b);
+
+// ---------------------------------------------------------------------------
+// INI files (QSettings and GKeyFile flavours)
+
+struct IniFile {
+    // group → ordered (key, raw value) pairs; a later duplicate key wins in get().
+    std::map<std::string, std::vector<std::pair<std::string, std::string>>> groups;
+    std::optional<std::string> raw(const std::string& group, const std::string& key) const;
+};
+IniFile parse_ini(std::string_view text);
+
+// QSettings value decoding: a quoted/escaped string or a comma-separated list.
+// Special values (@Invalid(), @ByteArray(…), @Variant(…)) give nullopt.
+std::optional<std::vector<std::string>> qsettings_list(const std::string& raw);
+std::optional<std::string> qsettings_string(const std::string& raw);
+bool qsettings_bool(const std::string& raw, bool fallback);
+
+// GKeyFile value decoding (GTK settings.ini).
+std::string keyfile_string(const std::string& raw);
+bool keyfile_bool(const std::string& raw, bool fallback);
+
+// ---------------------------------------------------------------------------
+// Colors
+
+// Floating-point color used while evaluating expressions (all channels 0…1).
+struct Rgbd {
+    double r = 0, g = 0, b = 0, a = 1;
+};
+Rgba to_rgba(const Rgbd& c);
+Rgbd to_rgbd(Rgba c);
+
+// Named colors: Qt/SVG (QColor) and X11/Pango (GTK2, GTK3). Case and spaces ignored.
+std::optional<Rgba> svg_named_color(std::string_view name);
+std::optional<Rgba> x11_named_color(std::string_view name);
+
+// QColor(QString) parsing: #RGB, #RRGGBB, #AARRGGBB, #RRRGGGBBB, #RRRRGGGGBBBB,
+// SVG names, "transparent".
+std::optional<Rgba> parse_qcolor(std::string_view s);
+
+// GTK HLS shade (GTK2 gtk_style_shade / GTK3 shade()): lightness and saturation × f.
+Rgbd gtk_shade(const Rgbd& c, double f);
+
+// GTK2 keeps colors as 16-bit GdkColor and truncates after every operation
+// (gtk_style_shade, gtkrc mix(), the bevel average). Channels of these helpers'
+// inputs and outputs are n / 65535.0 with an integer n, as in GTK2.
+Rgbd gtk2_quantize(const Rgbd& c);                          // trunc(v × 65535) / 65535
+Rgbd gtk2_shade(const Rgbd& c, double f);                   // quantize(gtk_shade)
+Rgbd gtk2_mix(const Rgbd& a, const Rgbd& b, double f);      // a·f + b·(1−f) on 16-bit values
+Rgbd gtk2_average(const Rgbd& a, const Rgbd& b);            // (a + b) / 2, integer division
+
+// One channel of a #hex color as pango_color_parse reads it (GDK2 / GDK3): the
+// digits are widened to 16 bits by bit replication, then / 65535.
+double pango_hex_channel(unsigned long v, std::size_t digits);
+
+// ---------------------------------------------------------------------------
+// Readers
+
+// Qt: version 5 or 6. Always returns data; config_found tells whether qtXct.conf exists.
+QtThemeData read_qt(Context& ctx, int version);
+// Fill `colors` with Qt's default palette (§6.4).
+void fill_qt_default(QtThemeData& qt);
+
+// GTK3: theme name / variant resolution + CSS reading. nullopt if no theme at all.
+std::optional<Gtk3ThemeData> read_gtk3(Context& ctx);
+// GTK2: rc files + theme gtkrc. nullopt if nothing found.
+std::optional<Gtk2ThemeData> read_gtk2(Context& ctx);
+
+// Built-in fixed tables (§9.4, D11), generated by tools/oracle/gen_builtin.sh.
+struct BuiltinTable {
+    struct Entry {
+        bool set;
+        std::uint32_t rgba;  // 0xRRGGBBAA
+    };
+    struct Raw {
+        const char* key;  // lookup key: "gtk3.@name", "gtk3.widget[descriptor].property",
+                          // "gtk2.class[Target].bg[NORMAL]", "gtk2.class[Target].Class::prop"
+        Entry value;
+    };
+    const char* name;     // "Adwaita", "Adwaita:dark", "HighContrast", "HighContrastInverse",
+                          // "gtk2-default"
+    const char* toolkit;  // "gtk3" or "gtk2"
+    const Raw* raw;       // the oracle's values, as the readers would produce them
+    std::size_t raw_count;
+    Entry palette[kGroupCount][kRoleCount];  // the finished common palette
+};
+const BuiltinTable* builtin_table(std::string_view name);
+std::vector<const BuiltinTable*> builtin_tables();
+bool is_gtk3_builtin_theme(std::string_view name);  // Adwaita, HighContrast, HighContrastInverse
+// Raw table data → reader data (lookups work as for a theme read from files).
+void fill_gtk3_builtin(const BuiltinTable& t, Gtk3ThemeData& d);
+// The GTK2 built-in style's values for one target (§8.4); empty if not generated.
+Gtk2Style gtk2_default_style(std::string_view target);
+void fill_gtk2_builtin(const BuiltinTable& t, Gtk2ThemeData& d);
+// The palette the current mapping code makes from a table's raw data (generator and
+// consistency test; at runtime the stored palette is used).
+Palette palette_from_raw(const BuiltinTable& t, std::vector<std::string>& warnings);
+Rgba builtin_rgba(std::uint32_t v);
+
+// ---------------------------------------------------------------------------
+// Palette mapping (§9.2, §9.3)
+
+void map_qt(const QtThemeData& qt, Palette& p);
+void map_gtk3(Gtk3ThemeData& g, Palette& p);
+void map_gtk2(const Gtk2ThemeData& g, Palette& p);
+void map_builtin(const BuiltinTable& t, Palette& p);
+void derive(Palette& p, QtVariant variant, std::vector<std::string>& warnings);
+
+}  // namespace detail
+}  // namespace desktop_theme
+
+#endif

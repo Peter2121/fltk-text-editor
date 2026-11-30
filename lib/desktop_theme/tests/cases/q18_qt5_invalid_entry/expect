@@ -1,0 +1,3 @@
+source qt5ct
+warning invalid color 'nonsense'
+key palette.active.Button = #000000ff

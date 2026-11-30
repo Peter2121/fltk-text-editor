@@ -1,0 +1,3 @@
+source none
+mode auto
+warning unknown FLTK_DESKTOP_THEME value 'Bogus', using auto

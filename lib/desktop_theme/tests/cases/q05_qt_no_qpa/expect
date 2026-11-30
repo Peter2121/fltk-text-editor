@@ -1,0 +1,8 @@
+source qt-default-6
+note neither qt5ct nor qt6ct
+key palette.active.Window = #efefefff
+key palette.disabled.Text = #bebebeff
+key palette.active.Accent = #308cc6ff
+key qt6.active.PlaceholderText = #00000080
+notread qt6ct.conf
+notread qt5ct.conf

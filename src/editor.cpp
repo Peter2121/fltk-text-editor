@@ -10,6 +10,8 @@
 #include <FL/Fl_Return_Button.H>
 #include <FL/Fl_Box.H>
 
+#include "desktop_theme/fltk.h"
+
 #include <cctype>
 #include <cstdio>
 #include <cstdlib>
@@ -385,7 +387,15 @@ int main(int argc, char** argv) {
     textbuf->add_modify_callback(changed_cb, window);
     textbuf->call_modify_callbacks();
 
-    window->show(argc, argv);
+    // Follow the desktop theme: FLTK_EDITOR_THEME=qt|qt5|qt6|gtk|gtk2|gtk3|none (unset:
+    // automatic, Qt first); FLTK_EDITOR_THEME_DEBUG=1 prints everything that was loaded.
+    desktop_theme::Options theme_options;
+    theme_options.env_var = "FLTK_EDITOR_THEME";
+    const desktop_theme::ThemeData theme = desktop_theme::load(theme_options);
+    desktop_theme::apply_to(window, theme);
+    desktop_theme::apply_to(window->replace_dlg, theme);
+    // Instead of window->show(argc, argv): FLTK resets the selection color there.
+    desktop_theme::show(window, argc, argv, theme);
 
     if (argc > 1) {
         load_file(argv[1], -1);

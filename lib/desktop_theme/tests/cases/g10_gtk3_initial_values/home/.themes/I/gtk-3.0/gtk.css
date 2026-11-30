@@ -1,0 +1,8 @@
+/* GTK's initial values (THEMING_PLAN.md §7.4.1): no color rule → white text;
+   border / outline colors → currentColor; drawn only with a style and width > 0. */
+window.background { background-color: #d0d0d0; }
+button { border-style: solid; border-width: 1px; color: #123456; }
+button:focus { outline-style: dashed; outline-width: 0; outline-color: #ff0000; }
+tooltip { border: 2px solid; color: #00ff00; }
+menubar { border: 1px solid #ff0000; border-image: linear-gradient(#000000, #ffffff) 1 / 1px stretch; }
+menubar { background-color: #ffffff; background-image: image(rgba(0, 0, 0, 0.5)); }

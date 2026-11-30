@@ -1,0 +1,4 @@
+# user rc
+gtk-theme-name = "T2"
+gtk-color-scheme = "bg_color:#282828"
+include ".gtkrc-2.0.mine"

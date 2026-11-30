@@ -1,0 +1,6 @@
+source qt-default-5
+mode qt5
+unset qt5.active.Accent
+key palette.active.Accent = #308cc6ff
+key palette.active.Window = #efefefff
+notread qt6ct.conf

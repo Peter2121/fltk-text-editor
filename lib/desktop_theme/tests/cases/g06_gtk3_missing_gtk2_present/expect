@@ -1,0 +1,3 @@
+source gtk3-builtin
+theme Adwaita
+notread gtkrc

@@ -1,0 +1,7 @@
+source gtk2-default
+nowarnings
+key palette.active.Window = #dcdad5ff
+key palette.active.WindowText = #000000ff
+key palette.active.ToolTipBase = #eee1b3ff
+key gtk2.class[gtk-tooltip].bg[NORMAL] = #eee1b3ff
+key gtk2.class[GtkWindow].bg[PRELIGHT] = #eeebe7ff

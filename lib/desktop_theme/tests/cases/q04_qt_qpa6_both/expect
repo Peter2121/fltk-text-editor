@@ -1,0 +1,5 @@
+source qt6ct
+mode qt6
+key qt6.active.Accent = #ff8800ff
+key palette.active.Accent = #ff8800ff
+notread qt5ct.conf

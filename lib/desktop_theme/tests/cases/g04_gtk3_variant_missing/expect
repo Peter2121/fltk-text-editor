@@ -1,0 +1,4 @@
+source gtk3
+theme T3
+note no 'inverse' variant of T3
+key palette.active.Window = #202020ff

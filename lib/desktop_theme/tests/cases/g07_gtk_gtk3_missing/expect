@@ -1,0 +1,3 @@
+source gtk2
+theme T2
+key palette.active.Window = #303030ff

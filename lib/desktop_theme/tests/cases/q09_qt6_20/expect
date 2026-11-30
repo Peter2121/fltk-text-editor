@@ -1,0 +1,4 @@
+source qt-default-6
+theme Qt default (color scheme rejected: entry counts 20/20/20 (active/inactive/disabled), qt6ct needs 22 (or exactly 21) in every group)
+key palette.active.Window = #efefefff
+key qt6.raw.active[10] = #2a2a2aff

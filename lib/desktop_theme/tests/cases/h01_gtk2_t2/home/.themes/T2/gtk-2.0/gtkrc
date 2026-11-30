@@ -1,0 +1,45 @@
+# T2: desktop_theme GTK2 test theme
+gtk_color_scheme = "bg_color:#303030\nfg_color:#e8e8e8\nselected_bg_color:#2255aa"
+gtk-auto-mnemonics = 1
+include "extra.rc"
+
+style "default" {
+	GtkWidget::link-color = "#5599ff"
+	GtkWidget::focus-line-width = 1
+	GtkWidget::cursor_color = "#00ff00"
+	fg[NORMAL]        = @fg_color
+	fg[INSENSITIVE]   = mix(0.5, @fg_color, @bg_color)
+	bg[NORMAL]        = @bg_color
+	bg[PRELIGHT]      = shade(1.1, @bg_color)
+	bg[ACTIVE]        = darker(@bg_color)
+	bg[INSENSITIVE]   = @bg_color
+	base[NORMAL]      = "#1c1c1c"
+	base[SELECTED]    = @selected_bg_color
+	base[ACTIVE]      = shade (0.8, @selected_bg_color)
+	text[NORMAL]      = { 0.9, 0.9, 0.9 }
+	text[SELECTED]    = "white"
+	text[INSENSITIVE] = { 30000, 30000, 30000 }
+	engine "pixmap"   # comment between engine name and block
+	{
+		image { function = BOX file = "x.png" }
+	}
+}
+style "button" = "default" {
+	bg[NORMAL] = lighter(@bg_color)
+	color["accent"] = "#ff8800"
+	fg[PRELIGHT] = @accent
+}
+style "menuitem" { bg[PRELIGHT] = @selected_bg_color fg[PRELIGHT] = "#ffffff" }
+style "view" { base[NORMAL] = "#141414" GtkTextView::cursor-color = "#ff0000" }
+style "tips" { bg[NORMAL] = "#ffffe0" fg[NORMAL] = "#000000" }
+style "sb" { bg[ACTIVE] = "#101010" bg[NORMAL] = "#505050" }
+style "hi" { bg[NORMAL] = "#ff0000" }
+
+class "GtkWidget"	style "default"
+class "GtkButton"	style "button"
+class "GtkScrollbar"	style "sb"
+widget_class "*<GtkMenuItem>*"	style "menuitem"
+widget_class "*.<GtkTextView>"	style "view"
+widget "gtk-tooltip*"	style "tips"
+class "GtkMenuBar"	style:highest "hi"
+widget_class "*<GtkMenuBar>*"	style "default"

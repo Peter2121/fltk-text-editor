@@ -1,0 +1,2 @@
+style "mytips" { bg[NORMAL] = "#242424" fg[NORMAL] = "#bbbbbb" text[NORMAL] = @bg_color }
+widget "gtk-tooltip*" style "mytips"

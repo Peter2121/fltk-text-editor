@@ -1,0 +1,3 @@
+source qt-default-5
+nowarnings
+key palette.active.Window = #efefefff

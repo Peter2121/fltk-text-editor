@@ -90,6 +90,26 @@ cmake --build .
 .\fltk_text_editor.exe       # Windows
 ```
 
+## Theming
+
+The editor follows the desktop's color theme, read from the Qt (qt5ct / qt6ct) or GTK
+(GTK 3, GTK 2) configuration, so it matches Qt and GTK applications without a desktop
+environment such as KDE or GNOME. Qt comes first when both are configured.
+
+| `FLTK_EDITOR_THEME` | Colors from |
+|---|---|
+| unset | automatic: qt5ct/qt6ct (as chosen by `QT_QPA_PLATFORMTHEME`), else GTK 3, else GTK 2 |
+| `qt`, `qt5`, `qt6` | Qt only (`qt` picks the version from `QT_QPA_PLATFORMTHEME`) |
+| `gtk`, `gtk3`, `gtk2` | GTK only (`gtk`: GTK 3, else GTK 2) |
+| `none` | FLTK's own colors |
+
+`FLTK_EDITOR_THEME_DEBUG=1` prints every color that was loaded, and where it came from,
+to stderr. FLTK's own options still win: `-bg`, `-fg`, `-bg2`, `-scheme` and the X
+resources `fltk.background` etc.
+
+The theme code is a reusable library for any FLTK application:
+[`lib/desktop_theme`](lib/desktop_theme/README.md). It needs FLTK 1.4.
+
 ## Keyboard Shortcuts
 
 | Shortcut | Action |

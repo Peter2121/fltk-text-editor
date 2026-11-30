@@ -1,0 +1,11 @@
+source gtk3
+theme I
+key palette.active.WindowText = #ffffffff
+key palette.active.Text = #ffffffff
+key palette.active.Border = #123456ff
+key gtk3.widget[window.background].color = #ffffffff
+key gtk3.widget[tooltip.background].border-color = #00ff00ff
+unset gtk3.widget[window.background > box.vertical > button.text-button:focus].outline-color
+unset gtk3.widget[window.background > box.vertical > menubar].border-color
+key gtk3.widget[window.background > box.vertical > menubar].border-top-color = #ff0000ff
+key gtk3.widget[window.background > box.vertical > menubar].background-color = #7f7f7fff

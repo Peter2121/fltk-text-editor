@@ -1,0 +1,14 @@
+source gtk3-builtin
+theme Adwaita
+note the user's gtk.css changes
+key palette.active.Window = #0a141e80
+key palette.active.WindowText = #ffffffcc
+key palette.active.Link = #d43663ff
+key palette.active.Button = #334455ff
+key palette.active.Focus = #2e343680
+key palette.active.MenuBarText = #d499aaff
+key palette.active.Menu = #808080ff
+key palette.active.ToolTipText = #ffffffff
+key palette.active.TooltipBorder = #ffff00ff
+key palette.active.ScrollbarSlider = #aa3355ff
+key gtk3.@theme_bg_color = #f6f5f4ff

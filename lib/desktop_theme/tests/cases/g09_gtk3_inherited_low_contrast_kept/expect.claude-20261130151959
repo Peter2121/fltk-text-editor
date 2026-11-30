@@ -1,0 +1,6 @@
+source gtk3
+warning low contrast Active MenuText #ffffff on Menu #f0f0f0, replaced by #000000
+key palette.active.Menu = #f0f0f0ff
+key palette.active.MenuText = #000000ff
+key palette.active.WindowText = #ffffffff
+key palette.active.MenuBarText = #ffffffff

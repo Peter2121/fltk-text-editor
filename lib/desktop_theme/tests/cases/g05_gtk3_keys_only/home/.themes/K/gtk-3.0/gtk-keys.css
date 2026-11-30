@@ -1,0 +1,1 @@
+@binding-set gtk-emacs-text-entry { bind "<ctrl>b" { "move-cursor" (logical-positions, -1, 0) }; }

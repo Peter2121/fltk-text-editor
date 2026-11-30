@@ -1,0 +1,4 @@
+source qt6ct
+key qt6.active.Accent = #0055aaff
+key qt6.inactive.Accent = #004488ff
+key qt6.active.PlaceholderText = #dddddd80

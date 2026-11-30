@@ -1,0 +1,4 @@
+source qt-default-6
+theme Qt default (custom_palette is false)
+key palette.active.Base = #ffffffff
+notread s22.conf

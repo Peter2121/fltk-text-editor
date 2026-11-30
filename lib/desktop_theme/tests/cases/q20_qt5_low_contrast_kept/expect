@@ -1,0 +1,5 @@
+source qt5ct
+nowarnings
+key palette.active.HighlightedText = #eff0f1ff
+key palette.active.MenuHighlightedText = #eff0f1ff
+key palette.inactive.HighlightedText = #eff0f1ff

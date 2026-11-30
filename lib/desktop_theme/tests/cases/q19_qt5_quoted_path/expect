@@ -1,0 +1,3 @@
+source qt5ct
+theme My Scheme
+key palette.active.Window = #2a2a2aff

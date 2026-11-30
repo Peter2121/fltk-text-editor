@@ -1,0 +1,2 @@
+style "extra" { bg[NORMAL] = "#123456" }
+class "GtkTreeView" style "extra"

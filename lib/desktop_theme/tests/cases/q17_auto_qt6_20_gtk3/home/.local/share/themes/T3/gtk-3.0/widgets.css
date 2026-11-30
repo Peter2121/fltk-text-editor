@@ -1,0 +1,24 @@
+* { outline-color: alpha(currentColor, 0.3); }
+.background { background-color: @theme_bg_color; color: @theme_fg_color; }
+textview.view { background-color: #101010; }
+textview text { color: @theme_text_color; }
+textview text selection:focus,
+textview text selection { background-color: @theme_selected_bg_color; color: @theme_selected_fg_color; }
+button { background-image: linear-gradient(to bottom, #606060, #404040); color: #fafafa; border: 1px solid #0a0a0a; }
+button:hover { background-image: linear-gradient(#707070, #505050 40%, #303030); }
+button.flat { background-image: none; background-color: transparent; }
+window.popup menu, .menu { background-color: #282828; }
+menu menuitem:hover, .menu .menuitem:hover { background: #3366cc; color: #ffffff; }
+menu > menuitem:not(:disabled) { color: #dcdcdc; }
+menuitem:first-child { color: #ff0000; }
+#special { background-color: #ff0000; }
+menubar { background-color: shade(@theme_bg_color, 0.9); }
+scrollbar trough { background-color: #151515; }
+scrollbar slider { background-image: url("x.png"), -gtk-gradient(linear, left top, left bottom, from(#808080), to(#606060)); }
+tooltip.background { background-color: rgba(0, 0, 0, 0.8); border-color: #444444; }
+tooltip label { color: #eeeeee; }
+label link:link { color: #66aaff; }
+label link:visited { color: #aa66ff; }
+@keyframes spin { to { -gtk-icon-transform: rotate(1turn); } }
+.background:backdrop { color: #a0a0a0; }
+textview.view:disabled { background-color: #0c0c0c; }

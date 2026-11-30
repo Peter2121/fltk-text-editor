@@ -1,0 +1,4 @@
+source gtk3-builtin
+theme Adwaita
+note theme K has no gtk.css, GTK falls back to Adwaita
+warning has not been generated yet

@@ -1,0 +1,8 @@
+source gtk3-builtin
+theme Adwaita
+note theme K has no gtk.css, GTK falls back to Adwaita
+nowarnings
+key palette.active.Window = #f6f5f4ff
+key palette.active.Highlight = #3584e4ff
+key gtk3.@theme_selected_bg_color = #3584e4ff
+key gtk3.@theme_bg_color = #f6f5f4ff

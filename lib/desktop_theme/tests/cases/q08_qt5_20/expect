@@ -1,0 +1,5 @@
+source qt5ct
+key qt5.active.PlaceholderText = #dddddd80
+key qt5.inactive.PlaceholderText = #dddddd80
+key qt5.disabled.PlaceholderText = #dddddd80
+key palette.active.Window = #2a2a2aff

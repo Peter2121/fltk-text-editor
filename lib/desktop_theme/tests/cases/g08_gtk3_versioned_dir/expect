@@ -1,0 +1,3 @@
+source gtk3
+read /.themes/V/gtk-3.20/gtk.css
+key palette.active.Window = #123123ff

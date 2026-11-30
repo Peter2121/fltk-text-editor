@@ -1,0 +1,52 @@
+source gtk3
+theme T3
+read /.local/share/themes/T3/gtk-3.0/gtk.css
+read /.local/share/themes/T3/gtk-3.0/colors.css
+read /.local/share/themes/T3/gtk-3.0/widgets.css
+read /.config/gtk-3.0/gtk.css
+warning reference cycle through @cyc_
+warning unresolved color at
+key gtk3.@shaded = #5081e2ff
+key gtk3.@mixed = #404040ff
+key gtk3.@faded = #ff000080
+key gtk3.@lighter_c = #535353ff
+key gtk3.@darker_c = #2d2d2dff
+key gtk3.@rgb_c = #0a141eff
+key gtk3.@rgba_c = #ff008040
+key gtk3.@named = #2f4f4fff
+key gtk3.@redefined = #222222ff
+key gtk3.@theme_fg_color = #fefefeff
+unset gtk3.@cyc_a
+unset gtk3.@dangling
+key palette.active.Window = #202020ff
+key palette.active.WindowText = #fefefeff
+key palette.inactive.WindowText = #fefefeff
+key palette.active.Base = #101010ff
+key palette.disabled.Base = #0c0c0cff
+key palette.active.Text = #f0f0f0ff
+key palette.active.Highlight = #3366ccff
+key palette.active.HighlightedText = #ffffffff
+key palette.active.Button = #505050ff
+key palette.active.ButtonText = #fafafaff
+key palette.active.Border = #0a0a0aff
+key palette.active.Focus = #fafafa4d
+unset gtk3.widget[window.background > box.vertical > menubar].border-color
+key gtk3.widget[window.background > box.vertical > menubar].border-top-color = #ff0000ff
+key gtk3.widget[window.background > box.vertical > button.text-button].border-left-color = #0a0a0aff
+key palette.active.Menu = #282828ff
+key palette.active.MenuText = #dcdcdcff
+key palette.active.MenuHighlight = #3366ccff
+key palette.active.MenuHighlightedText = #ffffffff
+key palette.active.MenuBar = #1d1d1dff
+key palette.active.MenuBarText = #fefefeff
+key palette.active.ScrollbarTrough = #151515ff
+key palette.active.ScrollbarSlider = #707070ff
+key palette.active.ToolTipBase = #000000cc
+key palette.active.ToolTipText = #eeeeeeff
+key palette.active.TooltipBorder = #444444ff
+key palette.active.Link = #66aaffff
+key palette.active.LinkVisited = #aa66ffff
+key gtk3.widget[window.background > button:hover].background-color = #4b4b4bff
+key gtk3.widget[window.background > button.flat].background-color = #202020ff
+key gtk3.rule[button].background-image.mid = #505050ff
+key gtk3.rule[button:hover].background-image[1] = #505050ff
